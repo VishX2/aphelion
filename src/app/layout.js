@@ -1,5 +1,6 @@
 import { Anton, Newsreader } from "next/font/google";
 import "./globals.css";
+import Header from "@/components/Header";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton" });
 const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader" });
@@ -12,7 +13,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${anton.variable} ${newsreader.variable}`}>
-      <body className="bg-night text-paper font-body">{children}</body>
+      <body className="bg-night text-paper font-body">
+          <Header/>
+          {children}
+      </body>
     </html>
   );
 }
