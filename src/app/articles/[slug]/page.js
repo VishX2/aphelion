@@ -1,0 +1,34 @@
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { articles } from "@/data/articles";
+
+export default async function ArticlePage({ params }) {
+    const { slug } = await params;
+    const article = articles.find((item) => item.slug === slug);
+
+    if (!article) notFound();
+
+    return (
+        <article className="mx-auto max-w-3xl px-6 py-16">
+        <p className="text-ember">{article.topic}</p>
+        <h1 className="font-display text-5xl uppercase leading-tight">{article.title}</h1>
+        <p className="mt-4 text-xl text-paper/70">{article.summary}</p>
+
+        <div className="relative my-10 aspect-video overflow-hidden rounded-lg">
+            <Image
+            src={article.image}
+            alt=""
+            fill
+            sizes="(min-width: 768px) 768px, 100vw"
+            className="object-cover"
+            />
+        </div>
+
+        {article.body?.map((paragraph) => (
+            <p key={paragraph} className="mb-6 text-lg leading-relaxed">
+            {paragraph}
+            </p>
+        ))}
+        </article>
+    );
+}
