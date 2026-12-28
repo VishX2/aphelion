@@ -1,0 +1,15 @@
+import { articles } from "@/data/articles";
+import ArticleCard from "./ArticleCard";
+
+export default function LatestArticles() {
+    return (
+        <section className="mx-auto max-w-6xl px-6 py-20">
+        <h2 className="mb-10 font-display text-4xl uppercase">Latest stories</h2>
+        <div className="grid gap-10 md:grid-cols-3">
+            {articles.map((article) => (
+            <ArticleCard key={article.slug} article={article} />
+            ))}
+        </div>
+        </section>
+    );
+}
