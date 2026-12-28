@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NavLinks from "./NavLinks";
 
 export default function Header() {
     return (
@@ -9,6 +10,7 @@ export default function Header() {
                 <span className="absolute -right-1 top-0 size-3 rounded-full bg-ember" />
             </span>
             <span className="font-display text-2xl uppercase">Aphelion</span>
+            <NavLinks/>
             </Link>
         </div>
         </header>
