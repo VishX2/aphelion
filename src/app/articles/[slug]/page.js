@@ -8,11 +8,11 @@ export async function generateMetadata({ params }) {
 
     if (!article) return { title: "Not found" };
     return { title: `${article.title} | Aphelion`, description: article.summary };
-}
+    }
 
-export default async function ArticlePage({ params }) {
-    const article = await getArticle(slug);
+    export default async function ArticlePage({ params }) {
     const { slug } = await params;
+    const article = await getArticle(slug);
 
     if (!article) notFound();
 

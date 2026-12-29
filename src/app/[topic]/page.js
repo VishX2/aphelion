@@ -1,14 +1,15 @@
 import { notFound } from "next/navigation";
-import { getArticle } from "@/lib/articles";
+import { getArticles } from "@/lib/articles";
+import ArticleCard from "@/components/ArticleCard";
+
 const topics = ["physics", "biology", "space"];
 
 export default async function TopicPage({ params }) {
-    const matches = await getArticles(topic);
     const { topic } = await params;
 
     if (!topics.includes(topic)) notFound();
 
-    
+    const matches = await getArticles(topic);
 
     return (
         <main className="mx-auto max-w-6xl px-6 py-16">
