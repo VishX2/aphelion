@@ -1,17 +1,14 @@
 import { notFound } from "next/navigation";
-import { articles } from "@/data/articles";
-import ArticleCard from "@/components/ArticleCard";
-
+import { getArticle } from "@/lib/articles";
 const topics = ["physics", "biology", "space"];
 
 export default async function TopicPage({ params }) {
+    const matches = await getArticles(topic);
     const { topic } = await params;
 
     if (!topics.includes(topic)) notFound();
 
-    const matches = articles.filter(
-        (article) => article.topic.toLowerCase() === topic
-    );
+    
 
     return (
         <main className="mx-auto max-w-6xl px-6 py-16">

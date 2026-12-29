@@ -1,8 +1,8 @@
-import { articles } from "@/data/articles";
+import { getArticle } from "@/lib/articles";
 
 export async function GET(request, { params }) {
     const { slug } = await params;
-    const article = articles.find((a) => a.slug === slug);
+    const article = await getArticle(slug)
 
     if (!article) {
         return Response.json({ error: "Article not found" }, { status: 404 });

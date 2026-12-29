@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { articles } from "@/data/articles";
+import { getArticle } from "@/lib/articles";
 
 export default async function ArticlePage({ params }) {
+    const article = await getArticle(slug);
     const { slug } = await params;
-    const article = articles.find((item) => item.slug === slug);
 
     if (!article) notFound();
 
