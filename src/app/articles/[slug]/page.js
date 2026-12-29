@@ -2,6 +2,14 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getArticle } from "@/lib/articles";
 
+export async function generateMetadata({ params }) {
+    const { slug } = await params;
+    const article = await getArticle(slug);
+
+    if (!article) return { title: "Not found" };
+    return { title: `${article.title} | Aphelion`, description: article.summary };
+}
+
 export default async function ArticlePage({ params }) {
     const article = await getArticle(slug);
     const { slug } = await params;
