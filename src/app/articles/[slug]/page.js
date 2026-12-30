@@ -32,11 +32,28 @@ export async function generateMetadata({ params }) {
             />
         </div>
 
-        {article.body?.map((paragraph) => (
-            <p key={paragraph} className="mb-6 text-lg leading-relaxed">
-            {paragraph}
-            </p>
-        ))}
+        {article.video && (
+            <iframe
+                src={`https://www.youtube-nocookie.com/embed/${article.video}`}
+                title={`Video: ${article.title}`}
+                allow="encrypted-media; picture-in-picture"
+                allowFullScreen
+                className="my-10 aspect-video w-full rounded-lg"
+            />
+            )}
+
+            {article.gallery && (
+            <div className="my-10 grid gap-6 sm:grid-cols-2">
+                {article.gallery.map((photo) => (
+                <figure key={photo.src}>
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
+                    <Image src={photo.src} alt={photo.caption} fill sizes="(min-width: 640px) 384px, 100vw" className="object-cover" />
+                    </div>
+                    <figcaption className="mt-2 text-paper/70">{photo.caption}</figcaption>
+                </figure>
+                ))}
+            </div>
+)}
         </article>
     );
 }
